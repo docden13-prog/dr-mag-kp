@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Коммерческое предложение — стоматология</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ДИЗАЙН-ТОКЕНЫ. Здесь меняются фирменные цвета клиники.
+   ============================================================ */
+:root{
+  --bg:#F4F5F3;          /* фон страницы — холодный «фарфор» */
+  --surface:#FFFFFF;     /* карточки */
+  --ink:#13312F;         /* основной тёмный (петроль) — заголовки/текст */
+  --ink-soft:#4A5E5C;    /* приглушённый текст */
+  --line:#E2E6E2;        /* тонкие линии */
+  --brand:#0F3B3A;       /* фирменный тёмный */
+  --brand-tint:#E9F1ED;  /* мягкая мятная подложка */
+  --accent:#B0894E;      /* латунь — только акценты: итог, ключевые цифры */
+  --accent-soft:#F0E7D8;
+  --radius:18px;
+  --maxw:880px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Manrope",system-ui,sans-serif;
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+}
+.serif{font-family:"Cormorant",Georgia,serif}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+.num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+/* ---------- Верхняя липкая панель ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,245,243,.86);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brandmark{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
+.brandmark .dot{width:30px;height:30px;border-radius:9px;background:var(--brand);
+  color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.topbar .total{font-weight:700;font-size:14px;color:var(--ink-soft);
+  opacity:0;transform:translateY(-6px);transition:.35s}
+.topbar .total b{color:var(--accent)}
+.topbar.scrolled .total{opacity:1;transform:none}
+
+/* ---------- Шапка документа ---------- */
+.head{padding:54px 0 10px}
+.doc-meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;
+  color:var(--ink-soft);letter-spacing:.4px;text-transform:uppercase;margin-bottom:22px}
+.doc-meta b{color:var(--ink)}
+.head h1{font-weight:600;font-size:clamp(34px,6vw,58px);line-height:1.04;margin:0 0 10px}
+.head h1 .lead{display:block;font-size:.46em;letter-spacing:.5px;text-transform:uppercase;
+  color:var(--accent);font-family:"Manrope";font-weight:700;margin-bottom:14px}
+.patient{font-size:18px;color:var(--ink-soft);margin:18px 0 0}
+.patient b{color:var(--ink);font-weight:700}
+
+/* ---------- Чипы-гарантии под шапкой ---------- */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 8px}
+.chip{background:var(--surface);border:1px solid var(--line);border-radius:999px;
+  padding:9px 16px;font-size:13.5px;font-weight:600;display:flex;align-items:center;gap:8px}
+.chip svg{width:16px;height:16px;color:var(--accent)}
+
+/* ---------- Универсальная секция ---------- */
+section{padding:40px 0}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;
+  color:var(--accent);margin:0 0 14px}
+.h2{font-family:"Cormorant";font-weight:600;font-size:clamp(26px,4.4vw,38px);
+  line-height:1.1;margin:0 0 6px}
+
+/* ---------- Ситуация / решение ---------- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.card .lbl{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;
+  color:var(--ink-soft);margin-bottom:8px}
+.card p{margin:0;color:var(--ink-soft)}
+.card.solution{background:var(--brand);color:#fff;border-color:var(--brand)}
+.card.solution .lbl{color:rgba(255,255,255,.6)}
+.card.solution p{color:rgba(255,255,255,.92)}
+
+/* ---------- СИГНАТУРА: маршрут лечения ---------- */
+.route{position:relative;margin-top:10px}
+.route::before{content:"";position:absolute;left:21px;top:18px;bottom:18px;width:2px;
+  background:linear-gradient(var(--brand),var(--brand-tint))}
+.stage{position:relative;padding:0 0 14px 58px}
+.node{position:absolute;left:0;top:2px;width:44px;height:44px;border-radius:13px;
+  background:var(--surface);border:2px solid var(--brand);color:var(--brand);
+  display:grid;place-items:center;font-weight:800;font-size:15px;z-index:2}
+.stage-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;transition:box-shadow .25s,border-color .25s}
+.stage-card:hover{border-color:#cdd6d0;box-shadow:0 8px 30px -18px rgba(16,59,58,.4)}
+.stage-head{display:flex;align-items:center;gap:14px;padding:18px 20px;cursor:pointer;user-select:none}
+.stage-head .grow{flex:1;min-width:0}
+.stage-head .title{font-weight:700;font-size:17px}
+.stage-head .desc{font-size:13.5px;color:var(--ink-soft);margin-top:2px}
+.stage-head .term{font-size:12px;color:var(--ink-soft);display:inline-flex;align-items:center;gap:5px;margin-top:7px}
+.stage-head .price{font-weight:800;font-size:18px;white-space:nowrap}
+.stage-head .price small{display:block;font-size:11px;font-weight:600;color:var(--ink-soft);text-align:right;letter-spacing:.5px;text-transform:uppercase}
+.caret{width:18px;height:18px;color:var(--ink-soft);transition:transform .3s;flex:none}
+.stage-card.open .caret{transform:rotate(180deg)}
+.stage-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .32s ease}
+.stage-card.open .stage-body{grid-template-rows:1fr}
+.stage-body>div{overflow:hidden}
+.lines{border-top:1px solid var(--line);padding:6px 20px 14px}
+.line{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+.line:last-child{border-bottom:0}
+.line .nm{color:var(--ink-soft)}
+.line .nm .q{color:var(--accent);font-weight:700;margin-left:6px}
+.line .pr{white-space:nowrap;font-weight:600}
+
+/* ---------- Сроки ---------- */
+.timeline{display:flex;gap:0;margin-top:22px;overflow-x:auto;padding-bottom:6px}
+.tl{flex:1;min-width:120px;position:relative;padding:0 8px}
+.tl::before{content:"";position:absolute;top:9px;left:0;right:0;height:2px;background:var(--line)}
+.tl:first-child::before{left:50%}.tl:last-child::before{right:50%}
+.tl .pt{position:relative;width:18px;height:18px;border-radius:50%;background:var(--surface);
+  border:3px solid var(--accent);margin:0 auto;z-index:2}
+.tl .wk{text-align:center;font-weight:800;font-size:13px;margin-top:10px;color:var(--accent)}
+.tl .nm{text-align:center;font-size:13px;color:var(--ink-soft);margin-top:2px}
+
+/* ---------- Имплант-система ---------- */
+.implant{display:grid;grid-template-columns:1.1fr 1fr;gap:0;background:var(--surface);
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:18px}
+.implant .left{padding:26px;background:var(--brand-tint)}
+.implant .left h3{font-family:"Cormorant";font-size:30px;font-weight:700;margin:0 0 2px}
+.implant .left .meta{font-size:13px;color:var(--ink-soft);font-weight:600;text-transform:uppercase;letter-spacing:.6px}
+.implant .left p{font-size:14.5px;color:var(--ink-soft);margin:14px 0 0}
+.implant .right{padding:26px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.feat{display:flex;gap:11px;align-items:flex-start;font-size:14.5px}
+.feat svg{width:19px;height:19px;color:var(--accent);flex:none;margin-top:2px}
+
+/* ---------- Итог ---------- */
+.total-box{background:var(--brand);color:#fff;border-radius:24px;padding:34px;margin-top:8px}
+.total-box .row{display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:13px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:15px}
+.total-box .row span:first-child{color:rgba(255,255,255,.78)}
+.total-box .row .num{font-weight:600}
+.total-box .grand{border-bottom:0;padding-top:22px;align-items:flex-end}
+.total-box .grand .lbl{font-size:13px;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.7)}
+.total-box .grand .val{font-family:"Cormorant";font-weight:700;font-size:clamp(40px,8vw,64px);
+  line-height:1;color:#fff}
+.total-box .grand .val .cur{color:var(--accent);font-size:.5em;margin-left:6px}
+.pay{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.pay .opt{flex:1;min-width:200px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+  border-radius:14px;padding:16px 18px}
+.pay .opt .k{font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:rgba(255,255,255,.65)}
+.pay .opt .v{font-weight:800;font-size:20px;margin-top:4px}
+.pay .opt .v small{font-weight:600;font-size:13px;color:rgba(255,255,255,.7)}
+
+/* ---------- Гарантия ---------- */
+.guarantee{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:26px;margin-top:18px;display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center}
+.guarantee .seal{width:96px;height:96px;border-radius:50%;border:2px solid var(--accent);
+  display:grid;place-items:center;text-align:center;color:var(--accent);background:var(--accent-soft)}
+.guarantee .seal .y{font-family:"Cormorant";font-weight:700;font-size:34px;line-height:1}
+.guarantee .seal .t{font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.guarantee ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.guarantee li{padding-left:24px;position:relative;font-size:14.5px;color:var(--ink-soft)}
+.guarantee li::before{content:"";position:absolute;left:0;top:8px;width:8px;height:8px;
+  border-radius:50%;background:var(--accent)}
+
+/* ---------- Врачи ---------- */
+.docs{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.doc{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;display:flex;gap:16px;align-items:center}
+.doc .ava{width:74px;height:74px;border-radius:50%;flex:none;object-fit:cover;
+  background:var(--brand-tint);display:grid;place-items:center;
+  font-family:"Cormorant";font-weight:700;font-size:26px;color:var(--brand);border:1px solid var(--line)}
+.doc .name{font-weight:700;font-size:16px}
+.doc .role{font-size:13px;color:var(--accent);font-weight:600;margin:2px 0 6px}
+.doc .exp{font-size:13px;color:var(--ink-soft)}
+
+/* ---------- Отзывы ---------- */
+.reviews{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
+.rev{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.rev .stars{color:var(--accent);letter-spacing:2px;font-size:15px}
+.rev .txt{font-family:"Cormorant";font-size:20px;line-height:1.35;margin:10px 0 14px;color:var(--ink)}
+.rev .who{font-size:13px;font-weight:700;color:var(--ink-soft)}
+
+/* ---------- Подвал / CTA ---------- */
+.cta{background:var(--brand);color:#fff;border-radius:24px;padding:40px 34px;margin:8px 0 50px;text-align:center}
+.cta h2{font-family:"Cormorant";font-weight:600;font-size:clamp(28px,5vw,42px);margin:0 0 8px}
+.cta p{color:rgba(255,255,255,.8);margin:0 auto 22px;max-width:440px}
+.cta .actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:999px;
+  font-weight:700;font-size:15px;text-decoration:none;border:1.5px solid transparent;transition:.2s}
+.btn-primary{background:var(--accent);color:#1a1208}
+.btn-primary:hover{filter:brightness(1.06)}
+.btn-ghost{border-color:rgba(255,255,255,.35);color:#fff}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.cta .contacts{margin-top:24px;font-size:14px;color:rgba(255,255,255,.78);display:flex;
+  flex-wrap:wrap;gap:6px 22px;justify-content:center}
+.cta .contacts a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.35)}
+
+/* анимация появления */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- Адаптив ---------- */
+@media(max-width:680px){
+  .two,.docs,.reviews{grid-template-columns:1fr}
+  .implant{grid-template-columns:1fr}
+  .guarantee{grid-template-columns:1fr;text-align:center;justify-items:center}
+  .stage-head .desc{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal{transition:none;opacity:1;transform:none}
+  html{scroll-behavior:auto}
+}
+@media print{
+  .topbar,.cta .actions{display:none}
+  body{background:#fff}
+  .stage-card .stage-body{grid-template-rows:1fr!important}
+  .reveal{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- липкая панель -->
+<div class="topbar" id="topbar">
+  <div class="wrap">
+    <div class="brandmark"><span class="dot" id="tb-dot">С</span><span id="tb-name">Клиника</span></div>
+    <div class="total">Итого: <b id="tb-total">—</b></div>
+  </div>
+</div>
+
+<main class="wrap" id="app"></main>
+
+<script>
+/* ================================================================
+   ★ ЗАПОЛНИТЕ ДАННЫЕ ЗДЕСЬ ★
+   Меняете значения в объекте КП — всё пересчитается автоматически.
+   Суммы этапов и итог считаются из позиций (цена × кол-во). Цены — в рублях.
+   ================================================================ */
+const КП = {
+
+  клиника: {
+    название: "ДОКТОР МАГ",
+    логотип:  "М",                       // буква в значке (или замените блок на <img>)
+    слоган:   "Заботимся о ваших зубах более 25 лет · Москва",
+    телефон:  "+7 495 303 00 33",        // основной (для кнопки записи)
+    сайт:     "dr-mag.ru",
+    филиалы: [                            // оба адреса клиники
+      {метро:"Перово / Новогиреево",     адрес:"Зелёный проспект, 45/31", телефон:"+7 495 303 00 33"},
+      {метро:"Выхино / Юго-Восточная",   адрес:"Рязанский проспект, 84/2", телефон:"+7 495 377 56 17"}
+    ]
+  },
+
+  документ: {
+    номер:      "2024-117",
+    дата:       "27 июня 2026",
+    действуетДо:"11 июля 2026"
+  },
+
+  пациент: {
+    обращение: "Уважаемая",
+    имя:       "Анна Сергеевна"
+  },
+
+  ситуация: {
+    диагноз:  "Частичное отсутствие зубов на верхней челюсти, недостаточный объём костной ткани в боковом отделе, требуется санация перед имплантацией.",
+    решение:  "Комплексное восстановление: подготовка полости рта, костная пластика (закрытый синус-лифтинг), установка 2 имплантатов Dentium и постоянное протезирование циркониевыми коронками."
+  },
+
+  // Этапы маршрута. Сумма этапа = сумма позиций. Раскрываются по клику.
+  этапы: [
+    {
+      название:"Диагностика и планирование",
+      описание:"Снимки, план лечения, расчёт",
+      срок:"1–2 дня",
+      позиции:[
+        {наименование:"Консультация имплантолога", кол:1, цена:0},
+        {наименование:"Компьютерная томография (КТ)", кол:1, цена:3500},
+        {наименование:"Ортопантомограмма", кол:1, цена:1200}
+      ]
+    },
+    {
+      название:"Подготовка полости рта",
+      описание:"Санация, профгигиена, удаления",
+      срок:"7–10 дней",
+      позиции:[
+        {наименование:"Профессиональная гигиена полости рта", кол:1, цена:7000},
+        {наименование:"Простое удаление зуба", кол:2, цена:2000},
+        {наименование:"Пластика лунки (Bio-Oss)", кол:1, цена:2000}
+      ]
+    },
+    {
+      название:"Костная пластика",
+      описание:"Закрытый синус-лифтинг",
+      срок:"в день имплантации",
+      позиции:[
+        {наименование:"Закрытый синус-лифтинг (без материала)", кол:1, цена:15000},
+        {наименование:"Остеотропный материал, комплект", кол:1, цена:8000}
+      ]
+    },
+    {
+      название:"Хирургический этап",
+      описание:"Установка имплантатов",
+      срок:"1 день + 3–4 мес. приживления",
+      позиции:[
+        {наименование:"Установка имплантата Dentium", кол:2, цена:45000},
+        {наименование:"Установка формирователя десны", кол:2, цена:3000}
+      ]
+    },
+    {
+      название:"Протезирование",
+      описание:"Постоянные коронки на имплантатах",
+      срок:"10–14 дней",
+      позиции:[
+        {наименование:"Безметалловая коронка на имплантате (цирконий, Dentium)", кол:2, цена:35000},
+        {наименование:"Абатмент / мультиюнит", кол:2, цена:6500}
+      ]
+    }
+  ],
+
+  сроки:[
+    {неделя:"День 1", этап:"Диагностика"},
+    {неделя:"Нед. 1–2", этап:"Подготовка"},
+    {неделя:"Нед. 2", этап:"Имплантация"},
+    {неделя:"Мес. 4", этап:"Протезирование"},
+    {неделя:"Мес. 4+", этап:"Контроль"}
+  ],
+
+  имплантСистема:{
+    название:"Dentium",
+    страна:"Южная Корея",
+    описание:"Премиальная имплант-система с многолетней клинической историей. Поверхность SLA для надёжной остеоинтеграции даже при сложной анатомии.",
+    преимущества:[
+      "Пожизненная гарантия производителя на имплантат",
+      "Высокая первичная стабильность",
+      "Совместимость с цифровым протоколом",
+      "Эстетичный результат в зоне улыбки"
+    ]
+  },
+
+  оплата:{
+    рассрочкаМесяцев:12,
+    предоплатаПроцент:30,
+    примечание:"Рассрочка 0% от клиники · поэтапная оплата по факту"
+  },
+
+  гарантия:{
+    лет:10,
+    пункты:[
+      "Гарантия на имплантаты — пожизненная (производитель)",
+      "Гарантия на работу врача и протезирование — 10 лет",
+      "Бесплатные контрольные осмотры в течение гарантийного срока",
+      "Полное документальное сопровождение лечения"
+    ]
+  },
+
+  врачи:[
+    {имя:"Мишиев Артур Годович", роль:"Директор клиники, врач-стоматолог",
+     опыт:"Клиника «Доктор Маг» · более 25 лет практики", фото:""},
+    {имя:"Михайлов Денис Олегович", роль:"Врач-стоматолог · хирургия, имплантация",
+     опыт:"Хирургический этап и установка имплантатов", фото:""}
+  ],
+
+  // ⚠ Замените на реальные отзывы пациентов
+  отзывы:[
+    {оценка:5, текст:"Боялась имплантации, но всё прошло спокойно и без боли. Через полгода — как родные зубы.", автор:"Елена К."},
+    {оценка:5, текст:"Понятный план и честная цена без сюрпризов в процессе. Результатом очень доволен.", автор:"Сергей М."}
+  ]
+};
+
+/* ================================================================
+   Ниже — логика рендера. Менять не нужно.
+   ================================================================ */
+const money = n => n.toLocaleString("ru-RU") + " ₽";
+const stageSum = s => s.позиции.reduce((a,p)=>a + p.цена*(p.кол||1), 0);
+const grand = КП.этапы.reduce((a,s)=>a+stageSum(s),0);
+const monthly = Math.round(grand/КП.оплата.рассрочкаМесяцев);
+const ICON = {
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+  shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+  clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  card:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>',
+  caret:'<svg class="caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>'
+};
+const initials = full => full.split(/\s+/).slice(0,2).map(w=>w[0]).join("").toUpperCase();
+
+const html = `
+<header class="head reveal">
+  <div class="doc-meta">
+    <span>Коммерческое предложение</span>
+    <span>№ <b>${КП.документ.номер}</b></span>
+    <span>от <b>${КП.документ.дата}</b></span>
+    <span>действует до <b>${КП.документ.действуетДо}</b></span>
+  </div>
+  <h1 class="serif"><span class="lead">${КП.клиника.слоган}</span>Индивидуальный план лечения</h1>
+  <p class="patient">${КП.пациент.обращение} <b>${КП.пациент.имя}</b>, мы подготовили для вас комплексное решение по восстановлению зубов.</p>
+  <div class="chips">
+    <span class="chip">${ICON.shield} Гарантия ${КП.гарантия.лет} лет</span>
+    <span class="chip">${ICON.clock} Срок ~${КП.сроки.length>0?"4 мес.":""} под ключ</span>
+    <span class="chip">${ICON.card} Рассрочка 0% на ${КП.оплата.рассрочкаМесяцев} мес.</span>
+  </div>
+</header>
+
+<section class="reveal">
+  <p class="eyebrow">Ваша ситуация</p>
+  <div class="two">
+    <div class="card"><div class="lbl">Что есть сейчас</div><p>${КП.ситуация.диагноз}</p></div>
+    <div class="card solution"><div class="lbl">Что предлагаем</div><p>${КП.ситуация.решение}</p></div>
+  </div>
+</section>
+
+<section class="reveal">
+  <p class="eyebrow">Маршрут лечения</p>
+  <h2 class="h2">Этапы и стоимость</h2>
+  <p style="color:var(--ink-soft);margin:0 0 8px">Нажмите на этап, чтобы увидеть, что в него входит.</p>
+  <div class="route">
+    ${КП.этапы.map((s,i)=>`
+      <div class="stage">
+        <div class="node num">${String(i+1).padStart(2,"0")}</div>
+        <div class="stage-card" data-stage>
+          <div class="stage-head" data-toggle>
+            <div class="grow">
+              <div class="title">${s.название}</div>
+              <div class="desc">${s.описание}</div>
+              <div class="term">${ICON.clock}&nbsp;${s.срок}</div>
+            </div>
+            <div class="price num">${money(stageSum(s))}<small>этап</small></div>
+            ${ICON.caret}
+          </div>
+          <div class="stage-body"><div><div class="lines">
+            ${s.позиции.map(p=>`
+              <div class="line">
+                <span class="nm">${p.наименование}${p.кол>1?`<span class="q">×${p.кол}</span>`:""}</span>
+                <span class="pr num">${p.цена===0?"бесплатно":money(p.цена*(p.кол||1))}</span>
+              </div>`).join("")}
+          </div></div></div>
+        </div>
+      </div>`).join("")}
+  </div>
+</section>
+
+<section class="reveal">
+  <p class="eyebrow">Сроки</p>
+  <h2 class="h2">Когда что происходит</h2>
+  <div class="timeline">
+    ${КП.сроки.map(t=>`<div class="tl"><div class="pt"></div><div class="wk num">${t.неделя}</div><div class="nm">${t.этап}</div></div>`).join("")}
+  </div>
+</section>
+
+<section class="reveal">
+  <p class="eyebrow">Имплант-система</p>
+  <div class="implant">
+    <div class="left">
+      <div class="meta">${КП.имплантСистема.страна}</div>
+      <h3 class="serif">${КП.имплантСистема.название}</h3>
+      <p>${КП.имплантСистема.описание}</p>
+    </div>
+    <div class="right">
+      ${КП.имплантСистема.преимущества.map(f=>`<div class="feat">${ICON.check}<span>${f}</span></div>`).join("")}
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <p class="eyebrow">Стоимость</p>
+  <div class="total-box">
+    ${КП.этапы.map(s=>`<div class="row"><span>${s.название}</span><span class="num">${money(stageSum(s))}</span></div>`).join("")}
+    <div class="row grand">
+      <div><div class="lbl">Итого под ключ</div></div>
+      <div class="val num" id="grandval">${money(grand)}</div>
+    </div>
+    <div class="pay">
+      <div class="opt"><div class="k">Рассрочка 0%</div><div class="v num">${money(monthly)} <small>/ мес × ${КП.оплата.рассрочкаМесяцев}</small></div></div>
+      <div class="opt"><div class="k">Оплата</div><div class="v">${КП.оплата.примечание}</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <p class="eyebrow">Гарантия</p>
+  <div class="guarantee">
+    <div class="seal"><div><div class="y num">${КП.гарантия.лет}</div><div class="t">лет</div></div></div>
+    <ul>${КП.гарантия.пункты.map(p=>`<li>${p}</li>`).join("")}</ul>
+  </div>
+</section>
+
+<section class="reveal">
+  <p class="eyebrow">Кто будет вести лечение</p>
+  <h2 class="h2">Ваши врачи</h2>
+  <div class="docs">
+    ${КП.врачи.map(d=>`
+      <div class="doc">
+        ${d.фото?`<img class="ava" src="${d.фото}" alt="">`:`<div class="ava">${initials(d.имя)}</div>`}
+        <div><div class="name">${d.имя}</div><div class="role">${d.роль}</div><div class="exp">${d.опыт}</div></div>
+      </div>`).join("")}
+  </div>
+</section>
+
+<section class="reveal">
+  <p class="eyebrow">Отзывы пациентов</p>
+  <div class="reviews">
+    ${КП.отзывы.map(r=>`
+      <div class="rev">
+        <div class="stars">${"★".repeat(r.оценка)}${"☆".repeat(5-r.оценка)}</div>
+        <div class="txt serif">«${r.текст}»</div>
+        <div class="who">${r.автор}</div>
+      </div>`).join("")}
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="cta">
+    <h2 class="serif">Готовы вернуть улыбку?</h2>
+    <p>Запишитесь на консультацию — обсудим план, ответим на вопросы и согласуем удобный график.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="tel:${КП.клиника.телефон.replace(/[^+\d]/g,"")}">Записаться · ${КП.клиника.телефон}</a>
+      <a class="btn btn-ghost" href="#" onclick="window.print();return false;">Сохранить в PDF</a>
+    </div>
+    <div class="contacts">
+      ${КП.клиника.филиалы.map(f=>`<span>${f.метро}: ${f.адрес} · ${f.телефон}</span>`).join("")}
+      <a href="https://${КП.клиника.сайт}" target="_blank" rel="noopener">${КП.клиника.сайт}</a>
+    </div>
+  </div>
+</section>
+`;
+
+document.getElementById("app").innerHTML = html;
+document.getElementById("tb-dot").textContent = КП.клиника.логотип;
+document.getElementById("tb-name").textContent = КП.клиника.название;
+document.getElementById("tb-total").textContent = money(grand);
+
+/* раскрытие этапов */
+document.querySelectorAll("[data-toggle]").forEach(h=>{
+  h.addEventListener("click",()=>h.closest("[data-stage]").classList.toggle("open"));
+});
+
+/* липкая панель */
+const tb=document.getElementById("topbar");
+addEventListener("scroll",()=>tb.classList.toggle("scrolled",scrollY>360));
+
+/* появление секций + счётчик итога */
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const io=new IntersectionObserver((es)=>{
+  es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in");
+    if(e.target.querySelector("#grandval")&&!reduce) countUp(e.target.querySelector("#grandval"),grand);
+    io.unobserve(e.target);}});
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+function countUp(el,target){
+  const dur=900,start=performance.now();
+  const tick=t=>{const p=Math.min(1,(t-start)/dur);const v=Math.round(target*(1-Math.pow(1-p,3)));
+    el.textContent=v.toLocaleString("ru-RU")+" ₽";if(p<1)requestAnimationFrame(tick);};
+  requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
